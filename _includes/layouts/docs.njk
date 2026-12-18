@@ -70,7 +70,7 @@ scripts:
   <article class="flex-auto min-w-0 mx-auto">
     {{ content | safe }}
     <nav class="py-8 mt-20 mb-8 dark:border-gray-300/10 border-t">
-      <ul class="!list-none !p-0 flex">
+      <ul class="list-none! p-0! flex">
         {%- set previousPost = search.previousPage(url, 'type=docs') %}
         {%- if previousPost %}
           <li class="mr-auto my-0">
