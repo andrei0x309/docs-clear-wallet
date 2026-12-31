@@ -1,4 +1,4 @@
-name: Publish on GitHub Pages
+﻿name: Deploy to GitHub Pages
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - 'dev/**'
   schedule:
     - cron: '5 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,18 +17,17 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v4
-
-      - name: Setup Bun environment
+      - name: Add bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Build site
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build the site
         run: bun run build
 
       - name: Setup Pages
@@ -39,9 +39,8 @@ jobs:
         with:
           path: '_site'
 
-      # Adding this because schedule workflows may stop if there's a 60-day gap between repo activity
       - name: Write Schedule Log
-        run: echo "Deployed at $(date)" >> schedule.log
+        run: echo "Deployed at $(date)\n" >> schedule.log
         if: github.event_name == 'schedule'
 
       - name: Commit Schedule Log
@@ -50,19 +49,38 @@ jobs:
         with:
           message: "chore: Update schedule deploy log `date`"
           add: "schedule.log"
-          committer_name: "GitHub Actions"
+          committer_name: "github-actions[bot]"
           committer_email: 41898282+github-actions[bot]@users.noreply.github.com
         if: github.event_name == 'schedule'
 
-  # Deployment job
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
-        if: github.ref == 'refs/heads/main'
+        uses: actions/deploy-pages@v5
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and extract site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _site_archive
+
+      - name: Extract sitemap files
+        run: |
+          mkdir -p _site
+          tar -xf _site_archive/artifact.tar -C _site
+
+      - name: Submit URLs to IndexNow
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 .github/scripts/submit_indexnow.py
