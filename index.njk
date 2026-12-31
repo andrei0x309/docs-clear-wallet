@@ -5,149 +5,117 @@ styles:
   - home.css
 ---
 
-<div class="main hero mt-16 flex flex-col-reverse md:flex-row items-center relative mx-auto">
-
-  <div class="lg:pl-16 flex flex-col items-center text-center mt-4 md:mr-auto md:items-start md:text-left">
-    <h1 class="text-5xl font-bold mb-8">Blockchain Wallet <br>for EVM Networks</h1>
-    <a href="https://chrome.google.com/webstore/detail/clear-evm-wallet-clw/djlahdpfkflehaepgohnnodmaajabdlg?hl=en&authuser=0">
-      <button class="adv-button">
-  <span class="adv-button-text">Install from Webstore</span>
-</button>
-
-    </a>
-  </div>
-
-  <div>
-    <svg class="chevron w-full md:w-[50%]" viewBox="0 0 205.8 155.2">
-      <style type="text/css">
-        .st0 {
-          fill: url(#gradient);
-        }
-      </style>
-      <linearGradient id="gradient" gradientUnits="userSpaceOnUse" x1="0" y1="77.5983" x2="205.8001" y2="77.5983">
-        <stop offset="0" style="stop-color: var(--docsearch-muted-color);"></stop>
-        <stop offset="1" style="stop-color: var(--docsearch-hit-active-color);"></stop>
-      </linearGradient>
-      <path class="st0" d="M205.8,19.1v117.1c0,10.5-8.5,19.1-19.1,19.1H42.5c-7.8,0-14.8-4.7-17.7-12L1.4,84.7c-1.8-4.6-1.8-9.6,0-14.2
-    L24.8,12c2.9-7.2,9.9-12,17.7-12h144.2C197.3,0,205.8,8.5,205.8,19.1z"/>
-    </svg>
-    <lottie-player id="lottieAnim" src="{{'/lottie/logo.json'}}" 
-background="transparent" autoplay loop style="max-width: 50%;
-    position: relative;
-    right: -38%;
-    margin-top: 1rem;
-    opacity: 0.85;
-    filter: sepia(0.1) invert(0.1) hue-rotate(45deg) drop-shadow(2px 4px 5px #222) saturate(0.2);"></lottie-player>
-
-  </div>
-
-</div>
-
-<div class="bg-gray-100 dark:bg-neutral-900/85 mt-6 py-6">
-  <div class="main mx-auto">
-   <div class="text-3xl text-center max-w-lg mx-auto mb-8 text-gray-800 dark:text-gray-200 font-semibold leading-relaxed">
-     Unique Features
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-12 text-center">
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-brands fa-sourcetree"></i>
-        </div>
-        <h6 class="text-xl font-semibold">No Tracking & Open Source</h6>
-        <p class="highlight-description">
-        Zero tracking of any kind, privacy focused.
-        Open source, based on ethers
+<div class="home-page">
+  <section class="home-hero">
+    <div class="home-hero-inner main">
+      <div class="home-hero-copy">
+        <p class="home-eyebrow">A simpler way to manage your EVM accounts</p>
+        <h1>One wallet.<br class="hidden sm:block"> Every EVM network.</h1>
+        <p class="home-hero-description">
+          Take control of your accounts with a lightweight, open-source wallet built for everyday Web3.
         </p>
+        <div class="home-hero-actions">
+          <a
+            class="store-button"
+            href="https://chromewebstore.google.com/detail/clear-evm-wallet-clw/djlahdpfkflehaepgohnnodmaajabdlg?authuser=0&hl=en"
+            target="_blank"
+            rel="noopener noreferrer">
+            <i class="fa-brands fa-chrome" aria-hidden="true"></i>
+            <span>Get it from<br><strong>Chrome Web Store</strong></span>
+          </a>
+          <a class="home-docs-link" href="/docs">Explore the docs <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="home-trust-list" aria-label="Wallet highlights">
+          <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> No tracking</li>
+          <li><i class="fa-brands fa-github" aria-hidden="true"></i> Open source</li>
+          <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Lightweight</li>
+        </ul>
       </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fas fa-code-branch"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Simple Interface & implements MetamaskAPI</h6>
-        <p class="highlight-description">
-          Simple and intuitive interface for managing accounts and networks.
-          Implements Metamask, so you can use any DApp that supports Metamask.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fas fa-terminal"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Full controll</h6>
-        <p class="highlight-description">
-          Full control over your private keys and accounts, only local storage is used.
-          Set encryption how you like, even require password on every transaction/sign.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fas fa-file-code"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Import / Export</h6>
-        <p class="highlight-description">
-          Import / Export accounts, add any network or account supports privte key or mnemonic import.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-solid fa-eraser"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Wipe with a click</h6>
-        <p class="highlight-description">
-          Wipe all data with a single click
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-solid fa-bolt"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Lightweight</h6>
-        <p class="highlight-description">
-          Lightweight, EVM only dependencies builds in less than 6 seconds.
-          Very small footprint less than 1MB.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-solid fa-star"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Write/Read Contracts</h6>
-        <p class="highlight-description">
-           This wallet allows you to load and save ABIs and interact with contracts.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-solid fa-star"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Right-click your address</h6>
-        <p class="highlight-description">
-           This wallet allows you to right click your current selected account address on 
-           any editable field on every website including inside of the wallet itself.
-        </p>
-      </div>
-      <div class="flex flex-col mx-auto items-center max-w-xs">
-        <div class="highlight-icon">
-          <i class="fa-solid fa-star"></i>
-        </div>
-        <h6 class="text-xl font-semibold">Repeatable Actions</h6>
-        <p class="highlight-description">
-            This wallet allows you to repeat any saved contract interaction  
-            so you can easily repeat the same actions.
-        </p>
+      <div class="home-hero-art" aria-label="Clear EVM Wallet logo">
+        <div class="home-logo-glow"></div>
+        <picture>
+          <source srcset="{{ '/images/logo_500.avif' | url }}" type="image/avif">
+          <img
+            src="{{ '/images/logo_500.webp' | url }}"
+            alt="Clear EVM Wallet"
+            width="500"
+            height="500"
+            fetchpriority="high">
+        </picture>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<div class="main my-12 flex flex-col items-center justify-center mx-auto">
-     <div class="text-2xl text-center max-w-lg mx-auto mb-4 text-gray-800 dark:text-gray-200 font-semibold leading-relaxed">
-     Video Demo
+  <section class="home-features" aria-labelledby="features-heading">
+    <div class="main home-section-inner">
+      <div class="home-section-heading">
+        <p class="home-eyebrow">Made for your workflow</p>
+        <h2 id="features-heading">Everything you need. Nothing you don’t.</h2>
+        <p>Tools that keep your wallet simple, flexible, and in your hands.</p>
+      </div>
+      <div class="home-feature-grid">
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+          <h3>Private by design</h3>
+          <p>No tracking. Your keys and accounts stay in local storage, under your control.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
+          <h3>Works with dapps</h3>
+          <p>MetaMask API compatibility makes it easy to connect to the dapps you already use.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+          <h3>Your keys, your rules</h3>
+          <p>Choose your encryption settings, including a password prompt for every transaction or signature.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-right-left" aria-hidden="true"></i></div>
+          <h3>Easy to move</h3>
+          <p>Import and export accounts with a private key or recovery phrase, and add the networks you need.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-eraser" aria-hidden="true"></i></div>
+          <h3>A clean slate, anytime</h3>
+          <p>Wipe wallet data with a single click whenever you want to start fresh.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+          <h3>Lightweight</h3>
+          <p>Focused on EVM networks with a small footprint and a fast, responsive interface.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-file-code" aria-hidden="true"></i></div>
+          <h3>Interact with contracts</h3>
+          <p>Load and save ABIs to read from and write to smart contracts.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i></div>
+          <h3>Quick address access</h3>
+          <p>Right-click your selected account address to use it in editable fields across websites.</p>
+        </article>
+        <article class="home-feature-card">
+          <div class="highlight-icon"><i class="fa-solid fa-repeat" aria-hidden="true"></i></div>
+          <h3>Repeat actions</h3>
+          <p>Save contract interactions and run them again without rebuilding the same steps.</p>
+        </article>
+      </div>
     </div>
+  </section>
 
-  <iframe class="w-75 h-40 md:w-140 md:h-78.75 lg:w-2xl lg:h-94.5" src="https://www.youtube-nocookie.com/embed/qmOUM7bXzpE?si=02qzG5pQsBGRhtpk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-  <a href="/docs"
-     class="text-xl mt-4 bg-indigo-600 hover:bg-indigo-700 transition-colors duration-300 rounded-lg shadow px-5 py-3 text-white">
-    Check the documentaion
-  </a>
+  <section class="home-demo main" aria-labelledby="demo-heading">
+    <div class="home-section-heading">
+      <p class="home-eyebrow">See it in action</p>
+      <h2 id="demo-heading">A wallet that gets out of your way.</h2>
+    </div>
+    <div class="home-video-frame">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/qmOUM7bXzpE?si=02qzG5pQsBGRhtpk"
+        title="Clear EVM Wallet video demo"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <a class="home-demo-docs" href="/docs">Read the documentation <span aria-hidden="true">→</span></a>
+  </section>
 </div>

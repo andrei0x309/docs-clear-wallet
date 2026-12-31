@@ -9,7 +9,8 @@
   },
   "scripts": {
     "serve": "lume build -s",
-    "build": "lume build"
+    "build": "lume build",
+    "serve:bg": "start /B npm run serve > lume.log 2>&1"
   },
   "devDependencies": {
     "@lumeland/core": "^1.0.5",

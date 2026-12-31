@@ -90,7 +90,6 @@ site.addEventListener("afterBuild", async () => {
     download('https://cdn.jsdelivr.net/npm/@docsearch/css@3', join(rootDir, '_site/css/vendor/docsearch.css')),
     download('https://cdn.jsdelivr.net/npm/@docsearch/js@3', join(rootDir, '_site/js/vendor/docsearch.js')),
     download('https://kit.fontawesome.com/c2cd8133ae.js', join(rootDir, '_site/js/vendor/FA-kit.js')),
-    download('https://cdn.jsdelivr.net/npm/@lottiefiles/lottie-player@2.0.3/dist/lottie-player.min.js', join(rootDir, '_site/js/vendor/lottie-player.min.js')),
     download('https://static.alchemyapi.io/scripts/badge/alchemy-badge.js', join(rootDir, '_site/js/vendor/alchemy-badge.js')),
     download('https://static.alchemyapi.io/images/marketing/badge.png', join(rootDir, '_site/images/vendor/badge.png')),
     download('https://static.cloudflareinsights.com/beacon.min.js', join(rootDir, '_site/js/vendor/beacon.min.js')),
